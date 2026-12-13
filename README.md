@@ -23,3 +23,6 @@ Script should be placed under /mnt/data/supervisor/homeassistant/ , as other fol
 
 Remember to make it executable.<br />
 记得运行 "chmod +x update-core".
+
+JUST FOR REFERENCE<br />
+脚本不是用 AI 写的，于是存在很多问题。仅作参考。
