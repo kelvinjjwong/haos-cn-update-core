@@ -1,0 +1,31 @@
+VERSION=2026.12.12
+GHCR="ghcr.nju.edu.cn"
+
+echo "Reading tags from $GHCR , please wait a minute ..."
+echo ""
+VERSION=$(curl -s "https://$GHCR/v2/home-assistant/qemux86-64-homeassistant/tags/list" | jq -r '.tags[]' | grep -v '[a-z]' | grep '\.*\.' | sort -V | tail -1)
+echo "latest version is $VERSION"
+echo ""
+read -n 1 -p "download $VERSION ? (y/n):" mainmenuinput
+if [ "$mainmenuinput" = "y" ]; then
+
+    echo ""
+    echo "chose YES"
+    echo ""
+    echo "docker commands:"
+    
+    PULL="docker pull $GHCR/home-assistant/qemux86-64-homeassistant:$VERSION"
+    TAG="docker tag $GHCR/home-assistant/qemux86-64-homeassistant:$VERSION ghcr.io/home-assistant/qemux86-64-homeassistant:$VERSION"
+
+    echo "$PULL"
+    docker pull $GHCR/home-assistant/qemux86-64-homeassistant:$VERSION
+    
+    echo "$TAG"
+    docker tag $GHCR/home-assistant/qemux86-64-homeassistant:$VERSION ghcr.io/home-assistant/qemux86-64-homeassistant:$VERSION
+    
+else
+
+    echo ""
+    echo "chose NO, exit."
+    echo ""
+fi
