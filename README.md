@@ -7,8 +7,8 @@ As deepseek advised, user need to upgrade core in root shell console of VirutalB
 After docker image is pulled and tagged, user can click "Upgrade" again in Home Assistant Web UI, haos will install the downloaded image from local.<br />
 之后，可以在 Home Assistant 网页再次点"更新"，haos 会使用已经下载的镜像完成更新。
 
-Such like when version is 2026.12.12, docker commands should look like below. (docker mirro site uses ghcr.nju.edu.cn as sample)<br />
-例如当版本是 2026.12.12，docker 命令行如下所示 （示例镜像站采用南京大学 ghcr.nju.edu.cn）
+Such like when version is 2026.12.2, docker commands should look like below. (docker mirro site uses ghcr.nju.edu.cn as sample)<br />
+例如当版本是 2026.12.2，docker 命令行如下所示 （示例镜像站采用南京大学 ghcr.nju.edu.cn）
 
 ```
 docker pull ghcr.nju.edu.cn/home-assistant/qemux86-64-homeassistant:2026.12.2
